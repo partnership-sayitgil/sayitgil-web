@@ -36,3 +36,5 @@ html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscr
 @media(max-width:600px){.pillars{gap:7px}.pillar-symbol{min-height:74px}.natal-element{padding:12px 14px;gap:10px}.natal-element>b{font-size:16px}.new-year-colour{padding:18px}}
 
 .scratch-locked #reveal-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+
+.brand img{width:38px;height:38px;object-fit:contain;flex-shrink:0}
