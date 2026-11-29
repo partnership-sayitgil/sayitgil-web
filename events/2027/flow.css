@@ -38,3 +38,8 @@ html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscr
 .scratch-locked #reveal-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 
 .brand img{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+
+
+/* Campaign art: clear title/seal placement at phone sizes. */
+.hero .campaign-art{align-self:center}.hero{min-height:560px}
+@media(max-width:700px){.hero .campaign-art{order:0;max-width:430px;margin:0 auto 8px}.hero .eyebrow{order:1;font-size:13px}.hero h1{order:2;font-size:30px;line-height:1.35;margin:10px 0}.hero .lead{order:3;font-size:16px;line-height:1.75}.hero .event-info{order:4}.hero .action{order:5}.hero .direct-reserve{order:6}.hero .small{order:7}.hero{min-height:0}}

@@ -1,0 +1,7 @@
+/* One composition shared by homepage and event intro. Raster lettering retains true alpha. */
+.campaign-art{position:relative;width:100%;max-width:620px;aspect-ratio:1.1;margin:0 auto;isolation:isolate;overflow:hidden}
+.campaign-art img{display:block;position:absolute;height:auto;object-fit:contain;border:0;border-radius:0;max-height:none}
+.campaign-art .campaign-title{width:57%;left:0;top:0;z-index:2;mix-blend-mode:multiply}
+.campaign-art .campaign-sheep{width:67%;right:0;bottom:-5%;mix-blend-mode:multiply}
+.campaign-art .campaign-seal{width:8%;right:2%;bottom:7%;z-index:3;mix-blend-mode:multiply}
+@media(max-width:700px){.campaign-art{max-width:430px;aspect-ratio:1.17}.campaign-art .campaign-title{width:56%;left:0;top:0}.campaign-art .campaign-sheep{width:66%;right:0;bottom:-6%}.campaign-art .campaign-seal{width:8%;right:2%;bottom:7%}}

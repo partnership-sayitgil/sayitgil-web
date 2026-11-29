@@ -47,7 +47,11 @@ function render(){syncScratchLock();
  const steps=booking?['product','birth','wish','reveal','done']:['birth','wish','reveal'];let pos=steps.indexOf(['colour','survey'].includes(s.step)?'wish':s.step);$('#progress').innerHTML=s.step==='intro'?'':`<ol aria-label="${u().progress}">${(booking?u().stepsBook:u().stepsWalk).map((x,i)=>`<li ${i===pos?'aria-current="step"':''} class="${i<=pos?'active':''}"><span>${i+1}</span>${x}</li>`).join('')}</ol>`;
  const view=$('#view');view.className=booking?'booking':'walkin';
  if(s.step==='intro'){
- view.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">${booking?u().tagBook:u().tagWalk}</p><h1>${booking?u().bookTitle:u().walkTitle}</h1><p class="lead">${booking?u().bookIntro:u().walkIntro}</p>${booking?`<div class="event-info"><strong>${u().date}</strong><p>${u().venue}</p></div>`:''}${action(booking?u().beginBook:u().beginWalk)}${booking?`<a class="text-button direct-reserve" href="/booking.html?lang=${lang}&event=connect-hyundai-202612&day=2026-12-19">${skipLabels[lang]}</a>`:''}<p class="small">${booking?u().terms:u().colourNotice}</p></div><img class="hero-art" src="assets/teaser/hero.webp" width="720" height="900" alt="${lang==='ko'?'봉투를 안고 소망을 기다리는 수묵 양':''}"></section>`;
+ view.innerHTML=`<section class="hero"><div class="hero-copy"><p class="eyebrow">${booking?u().tagBook:u().tagWalk}</p><h1>${booking?u().bookTitle:u().walkTitle}</h1><p class="lead">${booking?u().bookIntro:u().walkIntro}</p>${booking?`<div class="event-info"><strong>${u().date}</strong><p>${u().venue}</p></div>`:''}${action(booking?u().beginBook:u().beginWalk)}${booking?`<a class="text-button direct-reserve" href="/booking.html?lang=${lang}&event=connect-hyundai-202612&day=2026-12-19">${skipLabels[lang]}</a>`:''}<p class="small">${booking?u().terms:u().colourNotice}</p></div><figure class="campaign-art" aria-label="2027, 나의 결 — 새해 소망을 품은 양">
+ <img class="campaign-title" src="assets/calligraphy/campaign-title.png" alt="2027, 나의 결" width="1024" height="1024">
+ <img class="campaign-sheep" src="assets/teaser/hero.webp" alt="새해 소망을 담은 봉투를 품은 수묵 양" width="720" height="900">
+ <img class="campaign-seal" src="assets/calligraphy/seal.png" alt="사잇길 직인" width="180" height="180">
+ </figure></section>`;
  if(booking)view.insertAdjacentHTML('beforeend',`<section class="intro-craft"><div><h2>${f().craftTitle}</h2><p>${f().craftHelp}</p><ol>${f().craftSteps.map(x=>`<li>${x}</li>`).join('')}</ol></div><figure><img src="assets/works/01_growth_pine_mirror.webp" width="500" height="500" alt="${f().example}"><figcaption>${f().example}</figcaption></figure></section>`);$('#next').onclick=()=>go(booking?'product':'birth');return;
  }
  if(s.step==='product'){
@@ -122,3 +126,4 @@ async function save(withCode){const b=$(withCode?'#save-code':'#save');b.disable
 async function copy(){try{await navigator.clipboard.writeText(code());track('code_copied',{code:code()});toast(u().copyOk);}catch{const range=document.createRange();range.selectNodeContents($('#design-code'));getSelection().removeAllRanges();getSelection().addRange(range);toast(u().copyHelp);}}
 $$('[data-lang]').forEach(b=>b.onclick=()=>{clearTimeout(timer);opening=false;lang=b.dataset.lang;renderId++;render();track('language_selected');});render();track('page_view');track('screen_view',{screen:'intro'});
 })();
+
