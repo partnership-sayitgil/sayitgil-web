@@ -49,10 +49,16 @@ iframe{background:#f7f6f2;border-radius:0}h1{font-family:inherit;font-weight:600
 </section></main><footer><a href="mailto:partnership@sayitgil.net">partnership@sayitgil.net</a> · <a href="https://www.google.com/maps?cid=4516739246951051170">Google Maps</a></footer>
 <script>
 let lang=window.SayitgilLanguage.effective;document.documentElement.lang=lang;
-const url="https://script.google.com/macros/s/AKfycbyXpKoqZbP_6FrjWinauXaoG4Repch2DBeDXLnsBOaWq20-2mQzUze0p-VXziFubLeddw/exec"+'?lang='+lang+'&locale='+window.SayitgilLanguage.locale+'&v=25';
+let url="https://script.google.com/macros/s/AKfycbyXpKoqZbP_6FrjWinauXaoG4Repch2DBeDXLnsBOaWq20-2mQzUze0p-VXziFubLeddw/exec"+'?lang='+lang+'&locale='+window.SayitgilLanguage.locale+'&v=hyundai-20261129';
+const query=new URLSearchParams(location.search);for(const key of ['event','design_code','day']){const value=query.get(key);if(value&&value.length<100)url+='&'+key+'='+encodeURIComponent(value);}
 document.getElementById('direct').href=url;
 document.getElementById('booking-form').src=url;
 document.getElementById('home').href=window.SayitgilLanguage.mainPath(window.SayitgilLanguage.locale);
 window.SayitgilLanguage.translate(document.getElementById('arrival'));window.SayitgilLanguage.translate(document.querySelector('.arrival-shortcut'));
 if(lang==='ko')document.title='사잇길부산 자개 공예·다도 체험 예약';
+
+const normalSummary=document.querySelector('.summary').innerHTML;
+function showHyundai(on){document.getElementById('arrival').hidden=on;document.querySelector('.arrival-shortcut').hidden=on;if(!on){document.querySelector('.summary').innerHTML=normalSummary;return;}document.querySelector('.summary').innerHTML=lang==='ko'?`<h1>커넥트현대에서 만나는 나의 결</h1><p>2026년 12월 19·20일 · 커넥트현대 부산 2층 로비</p><p>부산 동구 범일로 125</p><p>나의 새해 소망을 자개 소품에 담아보세요. 심벌 자개를 중심으로 주변 조각을 직접 배치해 만듭니다.</p><p>행사 특별가 10% 할인 · 키링·책갈피 27,000원 / 손거울·명함케이스 31,500원 / 코스터 45,000원</p><p class="notice">11:00 · 13:00 · 15:00 · 17:00 / 회당 1시간 · 사전예약 15명 도안 코드는 예약번호가 아닙니다.</p>`:`<h1>My New Year at CONNECT HYUNDAI</h1><p>19–20 December 2026 · CONNECT HYUNDAI Busan, 2F lobby</p><p>125 Beomil-ro, Dong-gu, Busan</p><p>Make your wish in mother-of-pearl. Arrange your chosen symbol and small inlay pieces by hand.</p><p>10% off · Keyring / bookmark KRW 27,000 · mirror / card case KRW 31,500 · coaster KRW 45,000</p><p class="notice">11:00 · 13:00 · 15:00 · 17:00 / one-hour sessions, 15 advance places each. A design code is not a reservation number.</p>`;}
+showHyundai(query.get('event')==='connect-hyundai-202612');
+addEventListener('message',e=>{if((e.origin==='https://script.google.com'||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))&&e.data?.type==='sayitgil-booking-venue')showHyundai(e.data.hyundai===true)});
 </script></body></html>
