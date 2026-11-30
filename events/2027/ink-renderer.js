@@ -31,20 +31,24 @@ window.drawInkCard=async(c,o)=>{
  ctx.fillStyle=o.element.hex;ctx.strokeStyle=ei===3?'#99A18F':o.element.hex;ctx.beginPath();ctx.arc(107,1840,15,0,Math.PI*2);ctx.fill();ctx.stroke();
  text(d.colours[ei],142,1851,33,accent,390,400);text(d.brands,990,1851,23,'#666B63',440,400,'right');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';
- if(!reduced.matches)video.src='assets/motion/'+o.wish+'-layer.mp4?v=alpha-square-20261201';
+ const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;video.preload='auto';
+ video.src='assets/motion/'+o.wish+'-once.mp4?v=forward-20261201';
  const film=document.createElement('canvas');film.width=640;film.height=640;const fx=film.getContext('2d',{willReadFrequently:true});
  const matte=document.createElement('canvas');matte.width=640;matte.height=640;const mx=matte.getContext('2d',{willReadFrequently:true});
- let frame=0,last=0,started=0,running=false,visibleAt=0;
- function paint(now){
+ let frame=0,last=0,running=false,played=false;
+ function paint(){
   ctx.drawImage(backdrop,50,650,980,760,50,650,980,760);
-  if(video.readyState<2){contain(ctx,art,65,660,950,730);return;}
-  if(!visibleAt)visibleAt=now;
-  const alpha=Math.min(1,(now-visibleAt)/550);
-  if(alpha<1){ctx.globalAlpha=1-alpha;contain(ctx,art,65,660,950,730);ctx.globalAlpha=1;}
-  fx.drawImage(video,0,0,640,640,0,0,640,640);mx.drawImage(video,640,0,640,640,0,0,640,640);const pixels=fx.getImageData(0,0,640,640),mask=mx.getImageData(0,0,640,640).data;for(let i=0;i<pixels.data.length;i+=4)pixels.data[i+3]=mask[i];fx.putImageData(pixels,0,0);ctx.save();ctx.globalAlpha=alpha;ctx.globalCompositeOperation='source-over';contain(ctx,film,65,660,950,730);ctx.restore();
+  fx.drawImage(video,0,0,640,640,0,0,640,640);mx.drawImage(video,640,0,640,640,0,0,640,640);
+  const pixels=fx.getImageData(0,0,640,640),mask=mx.getImageData(0,0,640,640).data;
+  for(let i=0;i<pixels.data.length;i+=4)pixels.data[i+3]=mask[i];
+  fx.putImageData(pixels,0,0);contain(ctx,film,65,660,950,730);
  }
- function tick(now){if(!running)return;if(!c.isConnected||reduced.matches){c.stopInkMotion();return;}if(!document.hidden&&now-last>=50){last=now;paint(now);}frame=requestAnimationFrame(tick);}
- c.stopInkMotion=()=>{running=false;cancelAnimationFrame(frame);video.pause();ctx.drawImage(backdrop,50,650,980,760,50,650,980,760);contain(ctx,art,65,660,950,730);};
- c.startInkMotion=()=>{if(running||reduced.matches)return;running=true;started=performance.now();visibleAt=0;last=0;void video.play().catch(()=>{c.stopInkMotion();});frame=requestAnimationFrame(tick);};
+ // Display the exact first animation frame from the outset. Revealing the card
+ // only starts its clock; it never substitutes artwork or changes its framing.
+ await new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error('Motion frame load timed out')),20000);video.addEventListener('loadeddata',()=>{clearTimeout(timeout);resolve();},{once:true});video.addEventListener('error',()=>{clearTimeout(timeout);reject(Error('Missing motion artwork'));},{once:true});video.load();});
+ paint();
+ function tick(now){if(!running)return;if(!c.isConnected||reduced.matches){c.stopInkMotion();return;}if(!document.hidden&&now-last>=50){last=now;paint();}frame=requestAnimationFrame(tick);}
+ c.stopInkMotion=()=>{running=false;cancelAnimationFrame(frame);video.pause();};
+ video.addEventListener('ended',()=>{running=false;cancelAnimationFrame(frame);paint();});
+ c.startInkMotion=()=>{if(played||reduced.matches)return;played=true;running=true;last=0;void video.play().catch(()=>{c.stopInkMotion();});frame=requestAnimationFrame(tick);};
 };})();
