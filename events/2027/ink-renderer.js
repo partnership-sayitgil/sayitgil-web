@@ -30,20 +30,26 @@ window.drawInkCard=async(c,o)=>{
  text(d.cardColour,90,1792,27,'#666B63',420,400);
  ctx.fillStyle=o.element.hex;ctx.strokeStyle=ei===3?'#99A18F':o.element.hex;ctx.beginPath();ctx.arc(107,1840,15,0,Math.PI*2);ctx.fill();ctx.stroke();
  text(d.colours[ei],142,1851,33,accent,390,400);text(d.brands,990,1851,23,'#666B63',440,400,'right');
- let frame=0,last=0,started=0,running=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function paint(t){
+ const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=true;video.preload='auto';
+ if(!reduced.matches)video.src='assets/motion/'+o.wish+'.mp4?v=lcd-20261201';
+ const film=document.createElement('canvas');film.width=640;film.height=574;const fx=film.getContext('2d');
+ // A feathered edge lets the LCD paper merge into the card's existing wash.
+ const edge=document.createElement('canvas');edge.width=640;edge.height=574;const ex=edge.getContext('2d');
+ ex.fillStyle='#fff';ex.fillRect(0,0,640,574);
+ function fade(x,y){const g=ex.createLinearGradient(0,0,x,y);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.055,'#fff');g.addColorStop(.945,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');ex.globalCompositeOperation='destination-in';ex.fillStyle=g;ex.fillRect(0,0,640,574);}
+ fade(640,0);fade(0,574);
+ let frame=0,last=0,started=0,running=false,visibleAt=0;
+ function paint(now){
   ctx.drawImage(backdrop,50,650,980,760,50,650,980,760);
-  const wave=Math.sin(t*Math.PI*2/4400),sway=Math.sin(t*Math.PI*2/6400);
-  ctx.save();ctx.translate(540,1030+wave*9);ctx.rotate(sway*.009);ctx.scale(1+wave*.007,1+wave*.007);ctx.translate(-540,-1030);
-  contain(ctx,art,65,660,950,730);ctx.restore();
+  if(video.readyState<2){contain(ctx,art,65,660,950,730);return;}
+  if(!visibleAt)visibleAt=now;
+  const alpha=Math.min(1,(now-visibleAt)/550);
+  if(alpha<1){ctx.globalAlpha=1-alpha;contain(ctx,art,65,660,950,730);ctx.globalAlpha=1;}
+  fx.clearRect(0,0,640,574);fx.globalCompositeOperation='source-over';fx.drawImage(video,0,0,640,574);fx.globalCompositeOperation='destination-in';fx.drawImage(edge,0,0);fx.globalCompositeOperation='source-over';
+  ctx.save();ctx.globalAlpha=alpha;ctx.globalCompositeOperation='multiply';contain(ctx,film,65,660,950,730);ctx.restore();
  }
- function tick(now){
-  if(!running)return;
-  if(!c.isConnected||reduced.matches){c.stopInkMotion();return;}
-  if(!document.hidden&&now-last>=50){last=now;paint(now-started);}
-  frame=requestAnimationFrame(tick);
- }
- c.stopInkMotion=()=>{running=false;cancelAnimationFrame(frame);paint(0);};
- c.startInkMotion=()=>{if(running||reduced.matches)return;running=true;started=performance.now();last=0;frame=requestAnimationFrame(tick);};
+ function tick(now){if(!running)return;if(!c.isConnected||reduced.matches){c.stopInkMotion();return;}if(!document.hidden&&now-last>=50){last=now;paint(now);}frame=requestAnimationFrame(tick);}
+ c.stopInkMotion=()=>{running=false;cancelAnimationFrame(frame);video.pause();ctx.drawImage(backdrop,50,650,980,760,50,650,980,760);contain(ctx,art,65,660,950,730);};
+ c.startInkMotion=()=>{if(running||reduced.matches)return;running=true;started=performance.now();visibleAt=0;last=0;void video.play().catch(()=>{c.stopInkMotion();});frame=requestAnimationFrame(tick);};
 };})();

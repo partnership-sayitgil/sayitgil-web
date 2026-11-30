@@ -9,17 +9,17 @@ h1,h2,p,button,a,summary,legend{overflow-wrap:anywhere}.hero-copy,.done-layout>d
 .survey-question{border:0;padding:0;margin:24px 0}.survey-question legend{font-size:clamp(22px,4vw,30px);font-weight:600;margin-bottom:24px;line-height:1.5}.survey-question>div{display:grid;gap:12px}.survey-question button{width:100%;text-align:left;min-height:56px}.survey-question button[aria-pressed=true]{background:#e6eadf}.survey-progress{font-variant-numeric:tabular-nums;color:#526650}.survey-panel>.text-button{display:block;margin:16px 0}.fortune-reading>section{padding:24px 0;border-bottom:1px solid #d1d3c7}.fortune-reading h2{margin:0 0 20px}.fortune-reading p{line-height:1.95;word-break:normal;overflow-wrap:anywhere}.colour-dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #99a18f;margin-right:8px}.lucky-chips{display:flex;flex-wrap:wrap;gap:12px}.lucky-chips>div{flex:1;min-width:75px;background:#eef0e7;border-radius:14px;padding:14px 16px}.lucky-chips dt{font-size:12px;color:#546452}.lucky-chips dd{margin:6px 0 0;font-weight:600}.reading-basis{margin-top:28px}
 
 /* A fitted scratch screen prevents page movement without hiding the exit controls. */
-html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscroll-behavior:none}
-.scratch-locked header,.scratch-locked #progress,.scratch-locked #event-schedule,.scratch-locked footer{display:none}
-.scratch-locked main{padding:0;min-height:0;max-width:none}
-.scratch-locked .reveal-panel{height:100dvh;height:100svh;max-width:640px;padding:12px 20px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.scratch-locked .step-top{flex-shrink:0;min-height:44px}
-.scratch-locked .reveal-panel h1{font-size:clamp(21px,3vh,29px);margin:0;line-height:1.25;flex-shrink:0}
-.scratch-locked .reveal-panel h1 br{display:none}
-.scratch-locked .reveal-panel>.lead{font-size:12px;line-height:1.5;margin:0;flex-shrink:0}
-.scratch-locked .scratch-area{flex:1;min-height:60px;aspect-ratio:9/16;max-width:340px;width:auto;align-self:center;margin:4px 0 0}
-.scratch-locked #reveal-status{margin:0;font-size:12px;line-height:1.5;flex-shrink:0}
-.scratch-locked #bypass{min-height:44px;flex-shrink:0;margin:0 auto}
+html.scratch-locked,html.card-stage body{height:100%;overflow:hidden;overscroll-behavior:none}
+.card-stage header,.card-stage #progress,.card-stage #event-schedule,.card-stage footer{display:none}
+.card-stage main{padding:0;min-height:0;max-width:none}
+.card-stage .reveal-panel{max-width:640px;padding:0}.card-stage .reveal-stage{height:100dvh;height:100svh;padding:12px 20px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.card-stage .step-top{flex-shrink:0;min-height:44px}
+.card-stage .reveal-panel h1{font-size:clamp(21px,3vh,29px);margin:0;line-height:1.25;flex-shrink:0}
+.card-stage .reveal-panel h1 br{display:none}
+.card-stage .reveal-stage>.lead{font-size:12px;line-height:1.5;margin:0;flex-shrink:0}
+.card-stage .scratch-area{flex:1;min-height:60px;aspect-ratio:9/16;max-width:340px;width:auto;align-self:center;margin:4px 0 0}
+.card-stage #reveal-status{margin:0;font-size:12px;line-height:1.5;flex-shrink:0}
+.card-stage #bypass{min-height:44px;flex-shrink:0;margin:0 auto}
 #card-actions{max-width:340px;margin:20px auto 8px}
 #card-actions[hidden]{display:none}
 #card-actions .action{position:static;margin:12px 0 0;padding:0}
@@ -35,7 +35,7 @@ html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscr
 .element-count{display:flex;align-items:center;gap:8px;list-style:none}.element-count i{width:12px;height:12px;background:var(--element);border:1px solid #20292344;border-radius:50%}
 @media(max-width:600px){.pillars{gap:7px}.pillar-symbol{min-height:74px}.natal-element{padding:12px 14px;gap:10px}.natal-element>b{font-size:16px}.new-year-colour{padding:18px}}
 
-.scratch-locked #reveal-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.card-stage #reveal-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 
 .brand img{width:38px;height:38px;object-fit:contain;flex-shrink:0}
 
@@ -43,3 +43,5 @@ html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscr
 /* Campaign art: clear title/seal placement at phone sizes. */
 .hero .campaign-art{align-self:center}.hero{min-height:560px}
 @media(max-width:700px){.hero .campaign-art{order:0;max-width:430px;margin:0 auto 8px}.hero .eyebrow{order:1;font-size:13px}.hero h1{order:2;font-size:30px;line-height:1.35;margin:10px 0}.hero .lead{order:3;font-size:16px;line-height:1.75}.hero .event-info{order:4}.hero .action{order:5}.hero .direct-reserve{order:6}.hero .small{order:7}.hero{min-height:0}}
+
+.card-stage .reveal-panel{overflow-anchor:none}.card-stage #reveal-details{padding:16px 20px 36px;width:100%;text-align:left}.card-stage #card-actions{padding-inline:20px}.card-stage .reveal-stage{box-sizing:border-box}.card-stage .scratch-area{flex-shrink:1}.card-stage #reveal-details.appearing{animation:appear .7s ease both}
