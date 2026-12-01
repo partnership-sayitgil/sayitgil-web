@@ -50,3 +50,12 @@ html.scratch-locked,html.card-stage body{height:100%;overflow:hidden;overscroll-
    Reserve a flex slot, then size both card dimensions together inside it. */
 .card-stage .scratch-slot{position:relative;flex:1 1 0;min-height:60px;width:100%;margin:4px 0 0}
 .card-stage .scratch-slot .scratch-area{box-sizing:content-box;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);flex:none;min-height:0;max-width:none;margin:0;aspect-ratio:9/16}
+
+/* Continue from the approved card into the complete customer journey. */
+#reveal-details{scroll-margin-top:24px;outline:none}
+.journey-title{font-size:clamp(26px,5vw,36px);margin:20px 0 28px}
+.journey-next{margin:32px 0;padding:26px 20px;background:#e7ede4;border-radius:8px}
+.journey-next .primary,.journey-next .outline{width:100%}
+.journey-next a{display:block;margin-top:18px;text-align:center}
+.chosen-wish{font-weight:600}.existing-booking{padding:18px;background:#e7ede4;line-height:1.8}
+.card-stage #bypass:disabled{opacity:.75}

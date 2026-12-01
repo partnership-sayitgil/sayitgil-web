@@ -49,6 +49,6 @@ window.drawInkCard=async(c,o)=>{
  paint();
  function tick(now){if(!running)return;if(!c.isConnected||reduced.matches){c.stopInkMotion();return;}if(!document.hidden&&now-last>=50){last=now;paint();}frame=requestAnimationFrame(tick);}
  c.stopInkMotion=()=>{running=false;cancelAnimationFrame(frame);video.pause();};
- video.addEventListener('ended',()=>{running=false;cancelAnimationFrame(frame);paint();});
- c.startInkMotion=()=>{if(played||reduced.matches)return;played=true;running=true;last=0;void video.play().catch(()=>{c.stopInkMotion();});frame=requestAnimationFrame(tick);};
+ video.addEventListener('ended',()=>{running=false;cancelAnimationFrame(frame);paint();c.dispatchEvent(new Event('inkmotionend'));});
+ c.startInkMotion=()=>{if(played)return;if(reduced.matches){played=true;return;}played=true;running=true;last=0;void video.play().catch(()=>{c.stopInkMotion();c.dispatchEvent(new Event('inkmotionend'));});frame=requestAnimationFrame(tick);};
 };})();
