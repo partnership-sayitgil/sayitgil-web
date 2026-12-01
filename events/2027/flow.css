@@ -9,7 +9,10 @@ h1,h2,p,button,a,summary,legend{overflow-wrap:anywhere}.hero-copy,.done-layout>d
 .survey-question{border:0;padding:0;margin:24px 0}.survey-question legend{font-size:clamp(22px,4vw,30px);font-weight:600;margin-bottom:24px;line-height:1.5}.survey-question>div{display:grid;gap:12px}.survey-question button{width:100%;text-align:left;min-height:56px}.survey-question button[aria-pressed=true]{background:#e6eadf}.survey-progress{font-variant-numeric:tabular-nums;color:#526650}.survey-panel>.text-button{display:block;margin:16px 0}.fortune-reading>section{padding:24px 0;border-bottom:1px solid #d1d3c7}.fortune-reading h2{margin:0 0 20px}.fortune-reading p{line-height:1.95;word-break:normal;overflow-wrap:anywhere}.colour-dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid #99a18f;margin-right:8px}.lucky-chips{display:flex;flex-wrap:wrap;gap:12px}.lucky-chips>div{flex:1;min-width:75px;background:#eef0e7;border-radius:14px;padding:14px 16px}.lucky-chips dt{font-size:12px;color:#546452}.lucky-chips dd{margin:6px 0 0;font-weight:600}.reading-basis{margin-top:28px}
 
 /* A fitted scratch screen prevents page movement without hiding the exit controls. */
-html.scratch-locked,html.card-stage body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.scratch-locked,html.scratch-locked body{height:100%;overflow:hidden;overscroll-behavior:none}
+html.card-stage:not(.scratch-locked){height:auto;overflow-y:auto;overscroll-behavior-y:auto}
+html.card-stage:not(.scratch-locked) body{height:auto;overflow:visible;overscroll-behavior:auto}
+.opened .scratch-area,.scratch-area.opened{touch-action:pan-y}
 .card-stage header,.card-stage #progress,.card-stage #event-schedule,.card-stage footer{display:none}
 .card-stage main{padding:0;min-height:0;max-width:none}
 .card-stage .reveal-panel{max-width:640px;padding:0}.card-stage .reveal-stage{height:100dvh;height:100svh;padding:12px 20px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:6px}
