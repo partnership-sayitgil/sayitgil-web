@@ -32,7 +32,7 @@ window.drawInkCard=async(c,o)=>{
  text(d.colours[ei],142,1851,33,accent,390,400);text(d.brands,990,1851,23,'#666B63',440,400,'right');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const video=document.createElement('video');video.muted=true;video.defaultMuted=true;video.playsInline=true;video.loop=false;video.preload='auto';
- video.src='assets/motion/'+o.wish+'-once.mp4?v=forward-20261201';
+ video.src='assets/motion/'+o.wish+'-once.mp4?v=stable-paper-20261201';
  const film=document.createElement('canvas');film.width=640;film.height=640;const fx=film.getContext('2d',{willReadFrequently:true});
  const matte=document.createElement('canvas');matte.width=640;matte.height=640;const mx=matte.getContext('2d',{willReadFrequently:true});
  let frame=0,last=0,running=false,played=false;
