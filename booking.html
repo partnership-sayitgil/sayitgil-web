@@ -49,7 +49,7 @@ iframe{background:#f7f6f2;border-radius:0}h1{font-family:inherit;font-weight:600
 </section></main><footer><a href="mailto:partnership@sayitgil.net">partnership@sayitgil.net</a> · <a href="https://www.google.com/maps?cid=4516739246951051170">Google Maps</a></footer>
 <script>
 let lang=window.SayitgilLanguage.effective;document.documentElement.lang=lang;
-let url="https://script.google.com/macros/s/AKfycbyXpKoqZbP_6FrjWinauXaoG4Repch2DBeDXLnsBOaWq20-2mQzUze0p-VXziFubLeddw/exec"+'?lang='+lang+'&locale='+window.SayitgilLanguage.locale+'&v=hyundai-20261129';
+let url="https://script.google.com/macros/s/AKfycbyXpKoqZbP_6FrjWinauXaoG4Repch2DBeDXLnsBOaWq20-2mQzUze0p-VXziFubLeddw/exec"+'?lang='+lang+'&locale='+window.SayitgilLanguage.locale+'&v=ios-scroll-20261202';
 const query=new URLSearchParams(location.search);for(const key of ['event','design_code','day']){const value=query.get(key);if(value&&value.length<100)url+='&'+key+'='+encodeURIComponent(value);}
 document.getElementById('direct').href=url;
 document.getElementById('booking-form').src=url;
@@ -63,4 +63,15 @@ function showHyundai(on){document.getElementById('arrival').hidden=on;const shor
 const showHyundaiBase=showHyundai;showHyundai=function(on){showHyundaiBase(on);const w=localizedEventSummary[window.SayitgilLanguage.locale];if(on&&w){const box=document.querySelector('.summary');box.replaceChildren();w.forEach((text,i)=>{const e=document.createElement(i?'p':'h1');e.textContent=text;if(i>2)e.className='notice';box.append(e)});}};
 showHyundai(query.get('event')==='connect-hyundai-202612');
 addEventListener('message',e=>{if((e.origin==='https://script.google.com'||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))&&e.data?.type==='sayitgil-booking-venue')showHyundai(e.data.hyundai===true)});
+</script><script>
+// One document scroll, including inside iOS Instagram's web view.
+addEventListener('message', event => {
+  if (event.origin !== 'https://script.google.com' &&
+      !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
+  if (event.data?.type !== 'sayitgil-booking-height') return;
+  const height = event.data.height;
+  if (typeof height !== 'number' || !Number.isFinite(height) || height < 300 || height > 30000) return;
+  document.getElementById('booking-form').style.height = Math.ceil(height) + 'px';
+});
+
 </script></body></html>
