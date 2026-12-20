@@ -48,6 +48,7 @@ iframe{background:#f7f6f2;border-radius:0}h1{font-family:inherit;font-weight:600
 </div><p class="arrival-hint">Tap a photo to view it full size.</p>
 </section></main><footer><a href="mailto:partnership@sayitgil.net">partnership@sayitgil.net</a> · <a href="https://www.google.com/maps?cid=4516739246951051170">Google Maps</a></footer>
 <script>
+(()=>{if(new URLSearchParams(location.search).get('event')==='connect-hyundai-202612'){document.getElementById('booking-form').remove();location.replace('/events/2027/?lang='+encodeURIComponent(new URLSearchParams(location.search).get('lang')||'ko'));return;}
 let lang=window.SayitgilLanguage.effective;document.documentElement.lang=lang;
 let url="https://script.google.com/macros/s/AKfycbyXpKoqZbP_6FrjWinauXaoG4Repch2DBeDXLnsBOaWq20-2mQzUze0p-VXziFubLeddw/exec"+'?lang='+lang+'&locale='+window.SayitgilLanguage.locale+'&v=ios-scroll-20261202';
 const query=new URLSearchParams(location.search);for(const key of ['event','design_code','day']){const value=query.get(key);if(value&&value.length<100)url+='&'+key+'='+encodeURIComponent(value);}
@@ -63,6 +64,7 @@ function showHyundai(on){document.getElementById('arrival').hidden=on;const shor
 const showHyundaiBase=showHyundai;showHyundai=function(on){showHyundaiBase(on);const w=localizedEventSummary[window.SayitgilLanguage.locale];if(on&&w){const box=document.querySelector('.summary');box.replaceChildren();w.forEach((text,i)=>{const e=document.createElement(i?'p':'h1');e.textContent=text;if(i>2)e.className='notice';box.append(e)});}};
 showHyundai(query.get('event')==='connect-hyundai-202612');
 addEventListener('message',e=>{if((e.origin==='https://script.google.com'||/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))&&e.data?.type==='sayitgil-booking-venue')showHyundai(e.data.hyundai===true)});
+})();
 </script><script>
 // One document scroll, including inside iOS Instagram's web view.
 addEventListener('message', event => {
