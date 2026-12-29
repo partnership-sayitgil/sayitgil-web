@@ -22,7 +22,7 @@ iframe{background:#f7f6f2;border-radius:0}h1{font-family:inherit;font-weight:600
 .arrival{margin:28px 0 36px;padding-top:24px;border-top:1px solid #d1d3c7}.arrival h2{font-size:22px;margin:0 0 14px}.arrival figure{margin:0}.arrival img{display:block;width:100%;height:auto;border:1px solid #d1d3c7}.arrival figcaption{font-size:14px;margin-top:12px;color:#546452}.arrival a{display:inline-block;margin-top:12px}
 .arrival-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}.arrival-gallery a{display:block;margin:0;outline-offset:4px}.arrival-gallery img{transition:opacity .15s}.arrival-gallery a:hover img{opacity:.9}.arrival-hint{font-size:14px;color:#546452}.arrival-shortcut{margin:8px 0 22px}@media(max-width:700px){.arrival-gallery{grid-template-columns:1fr;gap:24px}}@media(prefers-reduced-motion:reduce){.arrival-gallery img{transition:none}}
 </style>
-<link href="/i18n/language.css" rel="stylesheet"/><script src="/i18n/catalogs.js"></script><script src="/i18n/language.js"></script></head><body>
+<link href="/i18n/language.css" rel="stylesheet"/><script src="/i18n/catalogs.js"></script><script src="/i18n/language.js"></script><script async src="https://www.gpto.kr/t.js?k=gk_c8f7aa6cde62450cac1a28242ea1b307"></script></head><body>
 <header><a href="/en/" id="home">SayItGil BUSAN</a></header><nav aria-label="Language" class="language-nav booking-language"></nav>
 <main>
 <section class="summary">
@@ -76,4 +76,16 @@ addEventListener('message', event => {
   document.getElementById('booking-form').style.height = Math.ceil(height) + 'px';
 });
 
+</script><script>
+// Forward non-PII booking completion events from Apps Script iframe to GPTO.
+window.gpto = window.gpto || function () { (gpto.q = gpto.q || []).push(arguments); };
+addEventListener('message', event => {
+  if (event.origin !== 'https://script.google.com' &&
+      !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
+  if (event.data?.type !== 'sayitgil-booking-complete') return;
+  const payload = {};
+  if (typeof event.data.value === 'number' && Number.isFinite(event.data.value) && event.data.value >= 0) payload.value = event.data.value;
+  if (typeof event.data.order_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(event.data.order_id)) payload.order_id = event.data.order_id;
+  gpto('event', 'reservation', payload);
+});
 </script></body></html>

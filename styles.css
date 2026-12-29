@@ -220,3 +220,26 @@ body *{font-size:max(var(--minimum-type),1em)}
 /* Reference wordmark: compact name with a smaller, regular-weight place label. */
 .footer-wordmark{display:flex;align-items:baseline;gap:.24em;font-size:clamp(14px,4.15vw,60px);line-height:1.25;letter-spacing:-.065em;white-space:nowrap;margin:24px 0}
 .footer-wordmark>span{font:400 .55em/1.2 var(--body);letter-spacing:0;margin-left:0}
+
+/* Structured price table, booking steps, and verified operator/source links for visitors and AI parsers. */
+.guide-blocks{margin:0 0 40px;display:grid;gap:28px}
+.guide-block h3{font-size:22px;letter-spacing:-.03em;margin:0 0 12px}
+.price-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6;border-top:2px solid var(--ink)}
+.price-table th,.price-table td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.price-table th{background:#f7f5fa;font-weight:600;color:var(--ink)}
+.booking-steps{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--muted);font-size:15px;line-height:1.75}
+.booking-steps li::marker{color:var(--ink);font-weight:600}
+.about-sources{margin-top:44px;padding:28px;border:1px solid var(--line);border-radius:8px;background:#faf9f6}
+.about-sources h2,.about-sources h3{font-size:22px;letter-spacing:-.03em;margin:0 0 12px}
+.about-sources p{font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 14px}
+.source-links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;padding:0;margin:0;list-style:none}
+.source-links a{text-decoration:underline;text-underline-offset:4px}
+.footer-links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
+.footer-links a{white-space:nowrap}
+.footer-links a:hover{text-decoration:underline}
+@media(max-width:800px){
+ .price-table{font-size:14px}
+ .price-table th,.price-table td{padding:10px 6px}
+ .about-sources{padding:20px}
+ .footer-links{gap:10px 16px}
+}
