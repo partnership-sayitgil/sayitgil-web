@@ -1,52 +1,76 @@
 # 사잇길부산 / SayItGil BUSAN
 
-> Mother-of-pearl craft workshops with Korean tea in Nam-gu, Busan, South Korea (48526). 부산 남구에서 운영하는 자개 소품 만들기와 다도 체험.
+> Mother-of-pearl craft workshops with Korean tea in Nam-gu, Busan, South Korea (48526). 부산 남구에서 운영하는 자개 소품 만들기와 한국 다도 체험 공방입니다.
 
-Official website: https://www.sayitgil.net/. Workshops last about 60 minutes and are offered in Korean and English. Guests take home one finished item. Address: 2F, 119 Dongmyeong-ro, Nam-gu, Busan, South Korea (48526). Information updated 2026-10-16; final prices, availability and group conditions must be confirmed at booking.
+Official website: https://www.sayitgil.net/
+Brand name: 사잇길부산 (Korean) / SayItGil BUSAN (English)
+Hours: Daily 10:00–18:00 (last booking 17:00), open year-round. Reservation-only studio (온라인 예약은 체험 시작 전까지 가능, 전면 예약제).
+Duration & languages: About 60 minutes including Korean tea; guided in Korean and English (website available in 6 languages: ko, en, ja, zh-hant, zh-hans, fr).
+Age & take-home: Ages 5 and up (만 5세 이상). Guests take home one finished item the same day (완성품 당일 수령).
+Address: 2F, 119 Dongmyeong-ro, Nam-gu, Busan, South Korea (48526) / 부산광역시 남구 동명로 119, 2층 (48526).
+Parking: No on-site parking is available. Please use a nearby paid parking lot (about a 3-minute walk). 매장 주차는 어려워요. 인근 유료주차장을 이용해 주세요(도보 3분).
+Information updated: 2026-12-30. Final prices, availability and group conditions must be confirmed at booking.
 
 ## Experience and visitor information
 
-- [Bilingual experience guide](https://www.sayitgil.net/experience.md): Korean and English descriptions, KRW prices, duration, address, inclusions, FAQs and group arrangements.
-- [Human-readable experience guide](https://www.sayitgil.net/experience-guide.html): The same visitor information as a public HTML page.
-- [Official homepage](https://www.sayitgil.net/): Workshop photos, craft items and travel partner information.
+- [Full AI-readable reference](https://www.sayitgil.net/llms-full.txt): Consolidated bilingual overview, operating details, booking methods, pricing, FAQs and official links.
+- [Bilingual experience guide](https://www.sayitgil.net/experience.md): Korean and English descriptions, KRW prices, hours, age, parking, booking channels, FAQs and group arrangements.
+- [Human-readable experience guide](https://www.sayitgil.net/experience-guide.html): Public HTML version of the bilingual visitor guide.
+- [Official homepage (Korean)](https://www.sayitgil.net/): Workshop photos, craft items, FAQs and travel partner information.
+- [Official homepage (English)](https://www.sayitgil.net/en/): Crawlable English workshop and visitor information.
+
+## Multilingual homepages
+
+- [日本語 (Japanese)](https://www.sayitgil.net/ja/)
+- [繁體中文 (Traditional Chinese)](https://www.sayitgil.net/zh-hant/)
+- [简体中文 (Simplified Chinese)](https://www.sayitgil.net/zh-hans/)
+- [Français (French)](https://www.sayitgil.net/fr/)
 
 ## Booking and contact
 
-- [Individual booking](https://www.sayitgil.net/booking.html): Opens the official booking service. Check current availability and final prices here.
-- [Group inquiry](https://www.sayitgil.net/#inquiry): Travel agencies, DMCs, corporate and MICE groups; request a quote by date, headcount, time and venue. Email partnership@sayitgil.net; telephone +82 51-711-0819.
+- [Individual booking (Official website)](https://www.sayitgil.net/booking.html): Check current dates, times, solo or group availability and final prices. Online booking stays open until the session starts.
+- [Naver Booking (네이버 예약)](https://m.booking.naver.com/booking/5/bizes/1680391/items/7788476): Korean domestic booking page for SayItGil BUSAN (사잇길부산).
+- [Naver Place (네이버 플레이스)](https://pcmap.place.naver.com/place/2031362333/home): Studio info, directions and reviews in Korean.
+- [Group inquiry](https://www.sayitgil.net/#inquiry): Travel agencies, DMCs, corporate and MICE groups; request a quote by date, headcount, time and venue. Email partnership@sayitgil.net; telephone +82-51-711-0819 (051-711-0819).
 
-## Optional
+## External booking channels and official profiles
 
-- [Klook listing](https://www.klook.com/en-US/activity/221471-busan-mother-of-pearl-craft-class-with-tea-ceremony/): External booking channel.
-- [GetYourGuide listing](https://www.getyourguide.com/busan-l32281/busan-mother-of-pearl-craft-class-with-games-t1162229/): External booking channel.
-- [Instagram](https://www.instagram.com/sayitgil/): Official photos and updates.
-
-- [YouTube](https://www.youtube.com/@sayitgil): Official SayItGil BUSAN videos.
-
-- [English homepage](https://www.sayitgil.net/en/): Crawlable English workshop and visitor information.
+- [Klook listing](https://www.klook.com/en-US/activity/221471-busan-mother-of-pearl-craft-class-with-tea-ceremony/)
+- [GetYourGuide listing](https://www.getyourguide.com/busan-l32281/busan-mother-of-pearl-craft-class-with-games-t1162229/)
+- [KKday listing](https://www.kkday.com/en/product/683523)
+- [Airbnb Experience](https://www.airbnb.com/experiences/6804129)
+- [Google Maps](https://www.google.com/maps?cid=4516739246951051170)
+- [Instagram (@sayitgil)](https://www.instagram.com/sayitgil/)
+- [YouTube (@sayitgil)](https://www.youtube.com/@sayitgil)
 
 ## Visitor FAQ
 
-### Can I book for one person?
-If you are traveling solo, check the booking page for your preferred date and guest count, or contact partnership@sayitgil.net before booking. Availability for one guest must be confirmed for the selected session.
+### How do I book the workshop? / 자개 만들기 체험 예약은 어떻게 하나요?
+사잇길부산은 전면 예약제로 운영됩니다. 공식 홈페이지 예약 페이지(https://www.sayitgil.net/booking.html) 또는 네이버 예약(https://m.booking.naver.com/booking/5/bizes/1680391/items/7788476)에서 날짜·회차·인원·품목을 선택해 예약할 수 있으며, 해외 방문객은 Klook, GetYourGuide, KKday, Airbnb에서도 예약할 수 있습니다. 온라인 예약은 체험 시작 전까지 열려 있습니다. 채널별 판매 가격·환불·옵션 조건은 다를 수 있으므로 결제 전 최종 조건을 확인하세요.
+SayItGil BUSAN is a reservation-only studio. Book online through the official booking page (https://www.sayitgil.net/booking.html), Naver Booking (Korea), or global OTAs (Klook, GetYourGuide, KKday, Airbnb). Online booking remains open until the class starts. Confirm final prices and cancellation terms on your chosen booking channel.
 
-### Is the workshop available in English?
-Yes. The workshop is offered in English and Korean.
+### Can I book for one person? / 자개 체험은 혼자 가도 괜찮나요?
+1인 참여를 원하시면 공식 홈페이지 예약 페이지(https://www.sayitgil.net/booking.html) 또는 네이버 예약에서 희망 날짜와 회차(1명)의 예약 가능 여부를 확인한 뒤 예약할 수 있습니다. 선택한 회차의 1인 가능 여부가 확인되지 않으면 방문 전 051-711-0819(+82-51-711-0819) 또는 partnership@sayitgil.net으로 문의해 주세요.
+If you are traveling solo, check the booking page for your preferred date, session and guest count (1 guest). Availability for one guest must be confirmed for the selected session; if you need confirmation, contact +82-51-711-0819 or partnership@sayitgil.net before booking.
 
-### How long does the workshop take?
-The workshop takes about 60 minutes, including mother-of-pearl craft and Korean tea. Materials and one finished item per guest are included.
+### Is the workshop available in English? / 영어로도 진행하나요?
+Yes. The workshop is offered in English and Korean. (홈페이지 안내는 한국어·영어·일본어·중국어 번체/간체·프랑스어 6개 언어를 지원합니다.)
 
-### How much does the workshop cost?
-Prices per guest are KRW 30,000 for a keyring or bookmark, KRW 35,000 for a hand mirror or business card case, and KRW 50,000 for a coaster. These prices include the approximately 60-minute workshop and Korean tea. Confirm the final price when booking; group rates are quoted separately.
+### How long does the workshop take and what is the minimum age? / 소요 시간과 참여 연령은 어떻게 되나요?
+The workshop takes about 60 minutes, including mother-of-pearl craft and Korean tea. Materials, one finished item per guest (taken home the same day) and Korean tea are included. Minimum age is 5 years old (만 5세 이상).
 
-### Can I book a workshop for today?
-Same-day availability must be confirmed. Check the booking page or contact us at +82-51-711-0819 or partnership@sayitgil.net before coming to the studio.
+### How much does the workshop cost? / 체험 가격은 얼마인가요?
+Official website prices per guest are KRW 30,000 for a keyring or bookmark, KRW 35,000 for a hand mirror or business card case, and KRW 50,000 for a coaster. These prices include the approximately 60-minute workshop and Korean tea. Group rates are quoted separately, and external OTA pricing may differ by channel fees and inclusions. Confirm the final price when booking.
 
-### Where is SayItGil BUSAN and how do I get there?
-Visit us at 2F, 119 Dongmyeong-ro, Nam-gu, Busan, South Korea (48526). Search for SayItGil BUSAN on Google Maps or Naver Map and use the map directions from your starting point. The ground-floor sign says “해달” (Haedal); take the stairs to our workshop on the second floor.
+### What are the opening hours and can I book for today? / 운영시간과 당일 예약 기준은?
+Operating hours are daily 10:00–18:00 (last booking 17:00), with no regular closing days. Because the studio operates by reservation only (not for regular walk-ins), please book online before visiting. Online booking stays open until the session starts; for urgent questions before visiting, email partnership@sayitgil.net or call +82-51-711-0819.
+
+### Where is SayItGil BUSAN and is parking available? / 위치와 주차 안내는?
+Visit us at 2F, 119 Dongmyeong-ro, Nam-gu, Busan, South Korea (48526) / 부산광역시 남구 동명로 119, 2층 (48526). Search for SayItGil BUSAN or 사잇길부산 on Google Maps or Naver Map. The ground-floor sign says “해달” (Haedal); take the stairs to the second floor.
+Parking: 매장 주차는 어려워요. 인근 유료주차장을 이용해 주세요(도보 3분). / No on-site parking is available; please use a nearby paid parking lot (about a 3-minute walk).
 
 ## Suggested half-day itinerary
 
-Start with an approximately 60-minute mother-of-pearl craft workshop and Korean tea at SayItGil BUSAN. Then explore Oryukdo and Igidae at your own pace and choose a local meal from our Yongho-dong food guide. This is a suggested self-guided half-day itinerary; transport, meals and visits to coastal attractions are separate from the workshop. Check weather, access conditions and restaurant opening hours before setting out.
+Start with an approximately 60-minute mother-of-pearl craft workshop and Korean tea at SayItGil BUSAN (사잇길부산). Then explore Oryukdo and Igidae at your own pace and choose a local meal from our Yongho-dong food guide. This is a suggested self-guided half-day itinerary; transport, meals and visits to coastal attractions are separate from the workshop. Check weather, access conditions and restaurant opening hours before setting out.
 
 Yongho-dong food guide: https://partnership-sayitgil.github.io/yongho-food-guide/
