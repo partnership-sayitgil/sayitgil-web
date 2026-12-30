@@ -39,7 +39,25 @@
 })();
 
 
-(()=>{const link=document.querySelector('.floating-inquiry'),hero=document.querySelector('.hero'),inquiry=document.querySelector('#inquiry'),collection=document.querySelector('#collection'),partners=document.querySelector('#partners'),nav=document.querySelector('.nav-links');let pending=false;function update(){pending=false;link.hidden=!(hero.getBoundingClientRect().bottom<innerHeight*.3&&inquiry.getBoundingClientRect().top>innerHeight*.85&&!nav.classList.contains('open')&&!(collection.getBoundingClientRect().top<innerHeight&&collection.getBoundingClientRect().bottom>0)&&!(partners.getBoundingClientRect().top<innerHeight&&partners.getBoundingClientRect().bottom>0))}function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);new MutationObserver(schedule).observe(nav,{attributes:true,attributeFilter:['class']});update()})();
+(()=>{
+ const link=document.querySelector('.floating-inquiry'),hero=document.querySelector('.hero'),inquiry=document.querySelector('#inquiry'),nav=document.querySelector('.nav-links');
+ const readingSections=[...document.querySelectorAll('#collection, #partners, .guide-blocks')];
+ let pending=false;
+ function update(){
+  pending=false;
+  const reading=readingSections.some(section=>{
+   const rect=section.getBoundingClientRect();
+   return rect.top<innerHeight&&rect.bottom>0;
+  });
+  link.hidden=reading||hero.getBoundingClientRect().bottom>=innerHeight*.3||
+   inquiry.getBoundingClientRect().top<=innerHeight*.85||nav.classList.contains('open');
+ }
+ function schedule(){if(!pending){pending=true;requestAnimationFrame(update)}}
+ addEventListener('scroll',schedule,{passive:true});
+ addEventListener('resize',schedule);
+ new MutationObserver(schedule).observe(nav,{attributes:true,attributeFilter:['class']});
+ update();
+})();
 
 // Visible item cards keep the chosen item in the inquiry draft.
 document.querySelectorAll('.item-inquiry').forEach(a=>a.addEventListener('click',()=>{const en=document.documentElement.lang!=='ko';const input=document.querySelector('#message');if(!input.value.trim())input.value=(en?'Preferred item: ':'희망 소품: ')+(en?a.dataset.itemEn:a.dataset.itemKo)}));
