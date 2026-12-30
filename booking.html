@@ -77,15 +77,32 @@ addEventListener('message', event => {
 });
 
 </script><script>
-// Forward non-PII booking completion events from Apps Script iframe to GPTO.
-window.gpto = window.gpto || function () { (gpto.q = gpto.q || []).push(arguments); };
-addEventListener('message', event => {
-  if (event.origin !== 'https://script.google.com' &&
-      !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(event.origin)) return;
-  if (event.data?.type !== 'sayitgil-booking-complete') return;
-  const payload = {};
-  if (typeof event.data.value === 'number' && Number.isFinite(event.data.value) && event.data.value >= 0) payload.value = event.data.value;
-  if (typeof event.data.order_id === 'string' && /^[A-Za-z0-9_-]{1,64}$/.test(event.data.order_id)) payload.order_id = event.data.order_id;
-  gpto('event', 'reservation', payload);
-});
+window.gpto = window.gpto || function () {
+  (window.gpto.q = window.gpto.q || []).push(arguments);
+};
+(() => {
+  const bookingFrame = document.getElementById('booking-form');
+  const reportedOrders = new Set();
+  addEventListener('message', event => {
+    if (event.data?.type !== 'sayitgil-booking-complete') return;
+    if (event.origin !== 'https://script.google.com' &&
+        !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(event.origin)) return;
+
+    // Apps Script runs the form in nested sandbox frames.
+    let sender = event.source;
+    while (sender && sender !== window && sender !== bookingFrame.contentWindow) {
+      const parent = sender.parent;
+      if (!parent || parent === sender) return;
+      sender = parent;
+    }
+    if (!sender || sender !== bookingFrame.contentWindow) return;
+
+    const { value, order_id } = event.data;
+    if (!Number.isFinite(value) || value < 0 ||
+        typeof order_id !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(order_id) ||
+        reportedOrders.has(order_id)) return;
+    reportedOrders.add(order_id);
+    window.gpto('event', 'reservation', { value, order_id });
+  });
+})();
 </script></body></html>
